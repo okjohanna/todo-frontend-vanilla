@@ -11,6 +11,7 @@ let usernameInput;
 let passwordInput;
 let loginBtn;
 let loginError;
+let logoutBtn;
 
 function showApp() {
     loginView.style.display = 'none';
@@ -92,6 +93,7 @@ window.addEventListener('load', async () => {
     passwordInput = document.querySelector('#password');
     loginBtn = document.querySelector('#login-btn');
     loginError = document.querySelector('#login-error');
+    logoutBtn = document.querySelector('#logout-btn');
 
     loginBtn.addEventListener('click', async () => {
         try {
@@ -114,6 +116,13 @@ window.addEventListener('load', async () => {
         } catch (err) {
             console.error(err);
         }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        taskList.innerHTML = '';
+        tasks = [];
+        showLogin();
     });
 
     if (token()) {
